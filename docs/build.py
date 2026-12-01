@@ -617,8 +617,8 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .live canvas { display: block; background: var(--bg-soft); }
 .live label { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
 .live input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--accent); }
-h1, h2, h3, h4 { font-family: var(--mono); letter-spacing: .02em; line-height: 1.2; }
-h1 { font-size: clamp(26px, 4vw, 34px); margin: 6px 0 10px; text-transform: uppercase; }
+h1, h2, h3, h4 { font-family: var(--head); letter-spacing: 0; line-height: 1.2; }
+h1 { font-size: clamp(26px, 4vw, 34px); margin: 6px 0 10px; }
 h2 { font-size: 20px; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--text); }
 h3 { font-size: 16px; margin: 28px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); }
 h4 { font-size: 14px; margin: 20px 0 6px; }
@@ -677,7 +677,7 @@ ul.tasks li > div > p:first-child { margin-top: 0; }
 
 /* The top bar: the header comes from the kit (kit/bb.css). */
 #menu { display: none; }
-.menu-btn { display: none; margin-left: 10px; font: 600 13px var(--mono); border: 1px solid var(--line-strong); padding: 4px 10px; cursor: pointer; }
+.menu-btn { display: none; margin-left: 10px; font: 600 13px var(--head); border: 1px solid var(--line-strong); padding: 4px 10px; cursor: pointer; }
 
 /* The sidebar and the page */
 .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 36px; max-width: 1220px; margin: 0 auto; padding: 0 16px; }
@@ -704,7 +704,7 @@ footer { border-top: 1px solid var(--text); margin-top: 24px; padding: 18px 16px
 footer a { color: inherit; }
 
 /* The home page */
-.btn { display: inline-block; font: 600 13px var(--mono); color: var(--text); border: 1px solid var(--text);  padding: 6px 14px;
+.btn { display: inline-block; font: 600 14px var(--head); color: var(--text); border: 1px solid var(--text);  padding: 6px 14px;
   text-decoration: none; margin: 0 8px 8px 0; background: var(--bg); }
 .btn:hover { background: var(--bg-soft); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -723,7 +723,7 @@ footer a { color: inherit; }
 .map a.card { display: block; border: 1px solid var(--line-strong);  background: var(--surface); text-decoration: none;
   color: var(--text); padding: 14px 16px; font-size: 14px; }
 .map a.card:hover { background: var(--bg-soft); }
-.map .card b { display: block; font-family: var(--mono); font-size: 15px; margin-bottom: 4px; }
+.map .card b { display: block; font-family: var(--head); font-size: 15px; margin-bottom: 4px; }
 .map .card span { color: var(--text-2); }
 .map div.card { border: 1px solid var(--text);  background: var(--surface); padding: 12px 16px; font-size: 14px; }
 .map div.card b { display: block; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--text-2); margin-bottom: 6px; }
@@ -760,13 +760,17 @@ main > ol > li::before { content: counter(step); position: absolute; left: 0; to
 .goto a.go:hover { background: var(--bg-soft); }
 .goto .num { grid-row: span 2; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
    background: var(--accent); color: var(--accent-ink); border: 1px solid var(--text); font: 700 15px var(--mono); }
-.goto b { font-family: var(--mono); font-size: 15px; }
+.goto b { font-family: var(--head); font-size: 15px; }
 .goto span:not(.num) { color: var(--text-2); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin: 16px 0 24px; }
 .tile { border: 1px solid var(--text);  overflow: hidden; background: var(--surface); }
 .tile img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--text); background: var(--bg-soft); }
 .tile > div { padding: 10px 14px 14px; font-size: 15px; }
 .tile > div > strong:first-child { display: block; font-family: var(--mono); font-size: 16px; margin-bottom: 4px; }
+
+h3 { font-family: var(--head); }
+.bb-switch summary { font-family: var(--head); }
+@media (max-width: 640px) { .bb-switch summary span, .bb-sep { display: none; } }
 
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
