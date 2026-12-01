@@ -161,7 +161,7 @@ main > ol > li::before { content: counter(step); position: absolute; left: 0; to
 
 h3 { font-family: var(--head); }
 .bb-switch summary { font-family: var(--head); }
-@media (max-width: 640px) { .bb-switch summary span, .bb-sep { display: none; } }
+@media (max-width: 640px) { .bb-switch summary span:not(.bb-caret), .bb-sep { display: none; } }
 
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
