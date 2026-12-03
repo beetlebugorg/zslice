@@ -66,6 +66,7 @@ zslice runs in your browser at [zslice.beetlebug.org](https://zslice.beetlebug.o
 - [The macOS app](internals/macos.md): the SwiftUI shell, its build, and the Metal renderer of the 3D view.
 - [CI and releases](internals/release.md): the CI jobs, how to cut a release, and the secrets of the release.
 - [Zig 0.17](internals/zig-0.17.md): the changes of the move from Zig 0.16 and the checks that the G-code stayed the same.
+- [Assessment: zslice on ztk](internals/ztk.md): one UI in Tk in place of the four shells, with Zig for the fast parts; the split, the package, the 3D view, the gaps, and the stages.
 
 ## A prompt that could build zslice
 

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment: zslice as a ztk app · zslice</title>
+<meta name="description" content="This page is an assessment for issue #56. It changes no code. It answers one question: can zslice move from four native shells to one UI in Tk on ztk, with Zig only for the parts that must be fast?">
+<link rel="canonical" href="https://zslice.beetlebug.org/internals/ztk/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"%3E %3Crect width="32" height="32" rx="7" fill="%23171717"/%3E %3Crect x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="%23ffffff" stroke-opacity=".2"/%3E %3Cg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2"%3E %3Cpath d="M7.5 7.5 H24.5 L7.5 24.5" stroke="%23f4f0e6"/%3E %3Cpath d="M7.5 24.5 H24.5" stroke="%23ff5a1f"/%3E %3C/g%3E %3C/svg%3E">
+<script>try{var t=localStorage.getItem("beetlebug-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../kit/bb.css">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../kit/bb.js" defer></script>
+</head>
+<body>
+<input type="checkbox" id="menu">
+<header class="bb-top"><div class="bb-wrap">
+  <details class="bb-switch">
+    <summary aria-label="beetlebug projects"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 6.5 8.5 3.5M21 6.5l2.5-3"/><circle cx="16" cy="9" r="4"/><path d="M16 13c-5.5 0-8.5 4-8.5 8.5S11 29 16 29s8.5-3 8.5-7.5S21.5 13 16 13Z"/><path d="M16 13v16"/><path d="M7.5 18 4 16.5M7.6 23.5 4 25M24.5 18l3.5-1.5M24.4 23.5 28 25"/></svg><span>beetlebug</span><span class="bb-caret">▾</span></summary>
+    <div class="bb-menu" role="menu">
+      <a class="bb-home" href="https://beetlebug.org/"><span class="bb-glyph"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 6.5 8.5 3.5M21 6.5l2.5-3"/><circle cx="16" cy="9" r="4"/><path d="M16 13c-5.5 0-8.5 4-8.5 8.5S11 29 16 29s8.5-3 8.5-7.5S21.5 13 16 13Z"/><path d="M16 13v16"/><path d="M7.5 18 4 16.5M7.6 23.5 4 25M24.5 18l3.5-1.5M24.4 23.5 28 25"/></svg></span><span class="bb-name">beetlebug.org</span><small>All projects and builds</small></a>
+      <p>Toolkit</p>
+      <a href="https://beetlebug.org/ztcl/"><span class="bb-glyph">tcl</span><span class="bb-name">ztcl</span><small>Tcl in Zig</small></a>
+      <a href="https://beetlebug.org/ztk/"><span class="bb-glyph">tk</span><span class="bb-name">ztk</span><small>Tk in Zig</small></a>
+      <p>Desktop</p>
+      <a href="https://beetlebug.org/boxedin/"><span class="bb-glyph">bx</span><span class="bb-name">BoxedIn</span><small>Tiling for macOS</small></a>
+      <p>Printing</p>
+      <a href="https://zslice.beetlebug.org/docs.html" aria-current="page"><span class="bb-glyph">zs</span><span class="bb-name">zslice</span><small>FDM slicer in Zig</small></a>
+      <a href="https://beetlebug.org/printdeck/"><span class="bb-glyph">pd</span><span class="bb-name">printdeck</span><small>Klipper touch deck</small></a>
+      <a href="https://printdeck.beetlebug.org/"><span class="bb-glyph">pd</span><span class="bb-name">printdeck cloud</span><small>Prints from anywhere</small></a>
+      <p>Marine</p>
+      <a href="https://beetlebug.org/lookout-marine/"><span class="bb-glyph">lm</span><span class="bb-name">lookout marine</span><small>ENC chartplotter</small></a>
+    </div>
+  </details>
+  <span class="bb-sep">/</span>
+  <a class="bb-logo" href="../../docs.html"><span class="bb-glyph">zs</span>zslice</a>
+  <nav class="bb-links" aria-label="Site"><a href="../../index.html">Open the app</a><a href="../../user/getting-started/">Get started</a><a href="../../roadmap/">Roadmap</a><a href="../../privacy/">Privacy</a><a href="https://github.com/beetlebugorg/zslice">GitHub</a><a class="bb-sib" href="https://beetlebug.org/printdeck/">printdeck</a><label class="menu-btn" for="menu">Contents</label><button class="bb-theme" type="button"></button></nav>
+</div></header>
+<div class="layout">
+<aside class="side"><nav><a href="../../docs.html">Home</a>
+<a href="../../contents/">All documents</a>
+<div class="group">Start</div>
+<a href="../../user/getting-started/"><span class="n">1</span>Your first print</a>
+<div class="group">Everyday tasks</div>
+<a href="../../user/look/"><span class="n">2</span>Look at the print</a>
+<a href="../../user/lines/"><span class="n">3</span>Click a line</a>
+<a href="../../user/change-settings/"><span class="n">4</span>Change a setting</a>
+<a href="../../user/parts/"><span class="n">5</span>Place the parts</a>
+<a href="../../user/support/"><span class="n">6</span>Add support</a>
+<a href="../../user/filaments/"><span class="n">7</span>Print in colors</a>
+<a href="../../user/labels/"><span class="n">8</span>Labels on a part</a>
+<a href="../../user/check/"><span class="n">9</span>Check the print</a>
+<a href="../../user/calibrate/"><span class="n">10</span>Calibrate the filament</a>
+<a href="../../user/plates/"><span class="n">11</span>Plates and files</a>
+<a href="../../user/printers/"><span class="n">12</span>Send to a printer</a>
+<a href="../../user/history/"><span class="n">13</span>Undo and history</a>
+<div class="group">Features</div>
+<a href="../../user/features/"><span class="n">14</span>The best features</a>
+<a href="../../user/print-as-it-forms/"><span class="n">15</span>The print as it forms</a>
+<a href="../../user/projects/"><span class="n">16</span>printdeck projects</a>
+<a href="../../user/farm/"><span class="n">17</span>A print farm</a>
+<div class="group">Reference</div>
+<a href="../../user/keys/">Keys and mouse</a>
+<a href="../../user/settings/">Settings</a>
+<a href="../../user/expert/">Formulas and rules</a>
+<a href="../../user/profiles/">Profiles</a>
+<a href="../../user/setting-coverage/">Cura and OrcaSlicer settings</a>
+<a href="../../user/command-line/">The command line</a>
+<a href="../../user/apps/">Web, Linux, and Mac</a>
+<a href="../../user/macos/">The macOS app</a>
+<a href="../../user/windows/">The Windows app</a>
+<a href="../../user/troubleshooting/">Problems and errors</a>
+<div class="group">Embedding</div>
+<a href="../../embedding/">Overview</a>
+<a href="../../embedding/c/">C</a>
+<a href="../../embedding/zig/">Zig</a>
+<a href="../../embedding/javascript/">JavaScript</a>
+<a href="../../embedding/print-view/">The print view</a>
+<a href="../../embedding/viewer/">The G-code viewer</a>
+<a href="../../embedding/labels/">Labels</a>
+<div class="group">Internals</div>
+<a href="../../internals/architecture/">Architecture</a>
+<a href="../../internals/one-view/">Plan: one view</a>
+<a href="../../internals/selection/">Selection and focus</a>
+<a href="../../internals/how-slicing-works/">How slicing works</a>
+<a href="../../internals/layer-settings/">Settings for some layers</a>
+<a href="../../internals/gcode/">G-code reference</a>
+<a href="../../internals/arachne/">Arachne walls</a>
+<a href="../../internals/print-sim/">The print simulation</a>
+<a href="../../internals/performance/">Speed: the lower bound</a>
+<a href="../../internals/cura-compare/">Compared with other slicers</a>
+<a href="../../internals/contributing/">Contributing</a>
+<a href="../../internals/code-quality/">Code quality</a>
+<a href="../../internals/macos/">The macOS app</a>
+<a href="../../internals/windows/">The Windows app</a>
+<a href="../../internals/open-links/">Links that open a model</a>
+<a href="../../internals/model-import/">Import from a model page</a>
+<a href="../../internals/release/">CI and releases</a>
+<a href="../../internals/zig-0.17/">Zig 0.17</a>
+<a href="../../internals/ztk/" aria-current="page">Assessment: zslice on ztk</a>
+<div class="group">Project</div>
+<a href="../../app/">App</a>
+<a href="../../roadmap/">Roadmap</a>
+<a href="../../privacy/">Privacy</a>
+<div class="group">References</div>
+<a href="../../references/">References</a>
+<a href="../../references/explore/">Explorer</a>
+<a href="../../references/libraries/">Libraries and tools</a>
+<a href="../../references/cura/">Cura</a>
+<a href="../../references/orcaslicer/">OrcaSlicer</a>
+<a href="../../references/prusaslicer/">PrusaSlicer</a>
+<a href="../../references/bambu-studio/">Bambu Studio</a>
+<a href="../../references/slicer-techniques/">Slicer techniques</a>
+<a href="../../references/printer-data/">Printer data</a>
+<a href="../../references/klipper-marlin-firmware/">Firmware and G-code</a>
+<a href="../../references/fonts/">Fonts</a>
+<a href="../../references/papers-and-algorithms/">Papers and algorithms</a>
+<a href="../../references/physics-and-materials/">Physics and materials</a>
+<a href="../../references/formats-and-protocols/">Formats and protocols</a>
+<a href="../../references/printables/">Printables</a>
+<a href="../../references/thingiverse/">Thingiverse</a></nav></aside>
+<main>
+<p class="eyebrow">Internals</p>
+<h1>Assessment: zslice as a ztk app</h1>
+<p class="lede">This page is an assessment for issue <a href="https://github.com/beetlebugorg/zslice/issues/56">#56</a>. It changes no code. It answers one question: can zslice move from four native shells to one UI in Tk on <a href="https://github.com/beetlebugorg/ztk">ztk</a>, with Zig only for the parts that must be fast?</p>
+<nav class="onpage"><b>On this page</b><ol><li><a href="#1-the-split">1. The split</a></li><li><a href="#2-the-package">2. The package</a></li><li><a href="#3-the-3d-view">3. The 3D view</a></li><li><a href="#4-the-gaps-of-ztk-and-ztcl">4. The gaps of ztk and ztcl</a></li><li><a href="#5-the-first-proof">5. The first proof</a></li><li><a href="#6-the-stages-after-the-proof">6. The stages after the proof</a></li><li><a href="#7-the-risks">7. The risks</a></li></ol></nav><p>The short answer: yes, in stages. The core already has the right split. It does no file I/O and no network I/O, and the shells only draw widgets, move events, and do I/O (<a href="../../app/">the app</a>). That is the same split as a Tk app over a Zig package. The largest gap is in ztk: a widget that Zig code can draw into with the GPU (<a href="https://github.com/beetlebugorg/ztk/issues/810">ztk#810</a>). The second gap is the form of a Zig package for ztcl (<a href="https://github.com/beetlebugorg/ztcl/issues/1281">ztcl#1281</a>). Both are open design issues.</p>
+<p>The counts on this page are lines of the files in git at commit <code>cd11f3a1</code>, with no images and no JSON. The counts of the Tcl code to come are estimates.</p>
+<h2 id="1-the-split">1. The split</h2>
+<h3 id="what-stays-in-zig">What stays in Zig</h3>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Where today</th><th>Lines</th><th>Why it stays in Zig</th></tr></thead><tbody><tr><td>The slicer engine: layers, walls, Arachne, infill, supports, G-code, the print simulation</td><td><code>src/</code> (all but the rows below)</td><td>about 142,000, with 19,000 lines of printer profiles</td><td>It is the hot path. A slice of a typical part ends in less than a second, and the preview follows each change.</td></tr><tr><td>The app core: the model, the settings, the plates, the undo list, the slice job</td><td><code>src/app.zig</code>, <code>src/app/</code></td><td>20,800</td><td>It is the logic that the four shells share. It moves into the package as it is.</td></tr><tr><td>The 3D view</td><td><code>src/render/</code></td><td>14,100</td><td>It draws each bead of the slice on the GPU (Vulkan, Direct3D 12, or a frame for WebGL2 and Metal). Tcl cannot draw 10 million beads.</td></tr><tr><td>The packets of the printers: MQTT, RTSP, the printer search, the Bambu Lab link</td><td><code>src/bambu.zig</code>, <code>src/rtsp.zig</code>, <code>src/discovery.zig</code></td><td>3,000</td><td>They parse binary protocols. The I/O around them can move to Tcl (see below).</td></tr><tr><td>The C API</td><td><code>src/c_api/</code>, <code>include/</code></td><td>13,000</td><td>It stays for the other embedders (C, the web worker). The ztk app calls the Zig API directly through the package, so it does not need the C API.</td></tr></tbody></table></div>
+<h3 id="what-becomes-tcl-and-tk">What becomes Tcl and Tk</h3>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Linux (GTK4, C)</th><th>macOS (SwiftUI)</th><th>Windows (WinUI 3, C++)</th><th>Web (JavaScript)</th><th>In Tk</th></tr></thead><tbody><tr><td>All of the shell</td><td>45,600</td><td>28,900</td><td>55,300</td><td>31,900</td><td>about 10,000 to 15,000 (estimate)</td></tr><tr><td>The window, the cards, the tool strip, the layer slider</td><td><code>ui/window.c</code> and the cards: 3,100 + about 8,000</td><td></td><td></td><td></td><td>Tk frames, <code>place</code> for the floating cards over the view</td></tr><tr><td>The settings panel, built from <code>zs_setting_*</code> data</td><td><code>ui/settings-*.c</code>, <code>setting-*.c</code>: 3,600</td><td></td><td></td><td></td><td><code>ttk::treeview</code> or a list of rows, one editor for each kind</td></tr><tr><td>The dialogs: open, save, export, alerts</td><td>about 40 calls of <code>GtkFileDialog</code> and <code>GtkAlertDialog</code></td><td></td><td></td><td></td><td><code>tk_getOpenFile</code>, <code>tk_getSaveFile</code>, <code>tk_messageBox</code></td></tr><tr><td>The printer picker, the farm page, the pair dialog</td><td>2,500</td><td></td><td></td><td></td><td>Tk lists and forms</td></tr><tr><td>The flow of a slice: the draft, the exact slice 300 ms later, the history commit 400 ms later</td><td><code>model/app-model.c</code>: 3,600</td><td></td><td></td><td></td><td><code>after</code> timers and the events of the package</td></tr><tr><td>The network I/O: uploads to OctoPrint, Moonraker, and PrusaLink; the Bambu Lab link; model downloads</td><td><code>net/</code>: 3,900</td><td></td><td></td><td></td><td><code>http</code> and <code>ztcl::tls</code> of ztcl over the packets of the core; UDP is a gap</td></tr><tr><td>Preferences, search, shortcuts, licenses</td><td>2,800</td><td></td><td></td><td></td><td>Tcl</td></tr></tbody></table></div>
+<p>The Tk side is smaller than each shell for three reasons. Tk code is shorter than GTK C or C++/WinRT for the same widget. The settings panel is already built from data. And one Tk UI replaces four, so the code that each shell repeats exists once.</p>
+<p>The rule of <a href="../../app/">the app</a> stays the same: logic goes in the core. A decision that a Tcl script makes today in one shell goes into the core, as it does for the four shells.</p>
+<h2 id="2-the-package">2. The package</h2>
+<p>The package is the core and the view as ztcl commands, in the form of a Zig package of ztcl (<a href="https://github.com/beetlebugorg/ztcl/issues/1281">ztcl#1281</a>). Its name is <code>zslice</code>. Each command calls the Zig function behind the C function of the same name, so the C API is the list of the commands. A first list:</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Arguments</th><th>Result</th><th>C API today</th></tr></thead><tbody><tr><td><code>zslice::app new</code></td><td><code>-command SCRIPT</code></td><td>an app handle; SCRIPT runs on the UI thread for each event, with the event as a dict</td><td><code>zs_app_new</code> and its callback</td></tr><tr><td><code>zslice::set new</code> / <code>$set app</code> / <code>$set changed</code></td><td></td><td>a plate set; the app of the active plate</td><td><code>zs_set_new</code>, <code>zs_set_app</code>, <code>zs_set_changed</code></td></tr><tr><td><code>$app load</code> / <code>$app add</code></td><td>the bytes of a model, its name</td><td>the part ids</td><td><code>zs_app_load_stl</code>, <code>zs_app_add_stl</code>, <code>zs_set_add</code></td></tr><tr><td><code>$app setting get</code> / <code>set</code> / <code>source</code></td><td>a setting key, a value</td><td>the value; an error for a bad value</td><td><code>zs_app_setting_get</code>, <code>zs_app_setting_set</code>, <code>zs_app_setting_source</code></td></tr><tr><td><code>zslice::settings</code></td><td></td><td>a list of dicts: key, group, section, label, help, kind, choices</td><td><code>zs_setting_count</code>, <code>zs_setting_get_info</code></td></tr><tr><td><code>$app slice</code> / <code>$app draft BOOL</code></td><td></td><td></td><td><code>zs_app_request_slice</code>, <code>zs_app_set_draft</code></td></tr><tr><td><code>$app state</code></td><td></td><td>a dict: the status, the time, the weight, the warnings</td><td><code>zs_app_state</code></td></tr><tr><td><code>$app gcode</code></td><td></td><td>the G-code as bytes</td><td><code>zs_app_gcode</code></td></tr><tr><td><code>$app history commit</code> / <code>undo</code> / <code>redo</code> / <code>list</code></td><td></td><td></td><td><code>zs_app_history_*</code></td></tr><tr><td><code>$app inspect</code></td><td>a layer and a point, or a path</td><td>a dict: the values, the reasons, the setting keys</td><td><code>zs_app_pick_layer</code>, <code>zs_app_inspect</code></td></tr><tr><td><code>zslice::printers</code></td><td>a query</td><td>a list of printer dicts; the machine profile; the bed files</td><td><code>zs_printers_*</code></td></tr><tr><td><code>zslice::packet mqtt</code> / <code>rtsp</code> / <code>discovery</code></td><td>the fields</td><td>bytes to send; or a dict from received bytes</td><td><code>zs_mqtt_*</code>, <code>zs_rtsp_*</code>, <code>zs_discovery_*</code></td></tr><tr><td><code>zslice::view new</code></td><td>a ztk native view widget</td><td>a view handle</td><td><code>zs_view_new</code></td></tr><tr><td><code>$view load</code> / <code>layer</code> / <code>orbit</code> / <code>zoom</code> / <code>time</code> / <code>mode</code> / <code>pick</code></td><td>the arguments of the C function</td><td></td><td><code>zs_view_*</code></td></tr><tr><td><code>zslice::licenses</code></td><td></td><td>a list of dicts with the texts</td><td><code>zs_license_*</code></td></tr></tbody></table></div>
+<p>The C API has about 565 functions. Most of them are in groups that map to one command with subcommands, as above. The package gets the event thread right in one place: the slice thread posts each event to the event loop of ztcl, and the script of <code>-command</code> runs there. Today each shell does this on its own (<code>g_idle_add</code>, <code>DispatchQueue.main.async</code>, <code>PostMessage</code>).</p>
+<p>Large data stays in Zig. A model, a slice, and the beads of the view never become Tcl values. A script gets handles, dicts of a few values, and the bytes of a file to write.</p>
+<h2 id="3-the-3d-view">3. The 3D view</h2>
+<p>The view of the core draws with its own GPU device today: Vulkan on Linux (a Wayland subsurface under the GTK window), Direct3D 12 on Windows (a composition swapchain), and the frame backend on macOS and the web (the shell draws the frame data with Metal or WebGL2). ztk has its own renderers: Vulkan, Metal, Direct3D 12, and a CPU renderer.</p>
+<p>The view shows in a Tk window through the native view widget of <a href="https://github.com/beetlebugorg/ztk/issues/810">ztk#810</a>. The widget must give:</p>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Why zslice needs it</th></tr></thead><tbody><tr><td>The surface: in the first mode a texture of the app (zslice keeps its device), later the device of ztk (shared device)</td><td>zslice has its Vulkan and Direct3D 12 code. The app-texture mode keeps it. The shared-device mode lets ztk draw the cards over the view with transparency, as the shells do now.</td></tr><tr><td>Depth and MSAA in the target</td><td>The beads have a real cross section and need a depth test.</td></tr><tr><td>The input as Tk events: pointer, wheel, keys, touch, and the pinch and pan gestures</td><td>Orbit, zoom, pick, and the tools (Move, Turn, Paint, Measure) all start in the view.</td></tr><tr><td>A frame clock (<a href="https://github.com/beetlebugorg/ztk/issues/660">ztk#660</a>)</td><td>The replay moves <code>t</code> on each frame at 1x to 100x.</td></tr><tr><td>A redraw request from another thread</td><td>A slice ends on the slice thread.</td></tr><tr><td>A resize with the scale factor</td><td>The view works in pixels.</td></tr><tr><td>No redraw with no request</td><td>A static view uses no CPU today. The app keeps that.</td></tr></tbody></table></div>
+<p>The order: the CPU route of ztk#810 first (an offscreen frame into a photo), for the first proof. Then the app-texture mode on Vulkan and Direct3D 12, because zslice has both. Then the shared device, for the cards over the view. On macOS and the web, the frame backend of zslice already gives the frame data to the shell; there ztk draws it with its Metal and WebGL2 code.</p>
+<h2 id="4-the-gaps-of-ztk-and-ztcl">4. The gaps of ztk and ztcl</h2>
+<div class="table-wrap"><table><thead><tr><th>Gap</th><th>Used for</th><th>Issue</th></tr></thead><tbody><tr><td>A native view widget that Zig code draws into with the GPU</td><td>The 3D view</td><td><a href="https://github.com/beetlebugorg/ztk/issues/810">ztk#810</a></td></tr><tr><td>A frame callback</td><td>The replay, the animated camera moves</td><td><a href="https://github.com/beetlebugorg/ztk/issues/660">ztk#660</a></td></tr><tr><td>A package of Zig code with Tcl commands, linked into a ztk program</td><td>The package <code>zslice</code></td><td><a href="https://github.com/beetlebugorg/ztcl/issues/1281">ztcl#1281</a></td></tr><tr><td>An overlay and popover primitive</td><td>The floating cards, the popovers of 9 <code>GtkPopover</code> uses</td><td><a href="https://github.com/beetlebugorg/ztk/issues/632">ztk#632</a></td></tr><tr><td>A switch, a toast, a command palette, a virtual list</td><td>The Speed switch, the notes, the settings search (<code>/</code>), the long lists of printers and settings</td><td><a href="https://github.com/beetlebugorg/ztk/issues/837">ztk#837</a></td></tr><tr><td>A photo larger than the atlas page that updates each frame</td><td>The CPU route of the view, the printer camera</td><td>part of ztk#810 (step 2)</td></tr><tr><td>A video decoder into a photo: H.264 from the OS (VideoToolbox, Media Foundation, GStreamer, WebCodecs)</td><td>The RTSP camera of Bambu Lab printers. Each shell uses the decoder of its OS today.</td><td>to file in ztk</td></tr><tr><td>UDP and multicast sockets</td><td>The printer search (mDNS)</td><td>to file in ztcl (task 45 of the ztcl plan covers UDP for QUIC, and no multicast)</td></tr><tr><td>A flow layout (wrapping rows)</td><td>The 7 uses of <code>GtkFlowBox</code> (filament and color chips)</td><td>to file in ztk, or Tcl over <code>grid</code></td></tr><tr><td>A password entry, an open-URL call on each desktop</td><td>The access code of a printer, the links of the help</td><td>ztk has <code>entry -show</code> and <code>ztcl::open</code>; to check on each platform</td></tr></tbody></table></div>
+<p>Each gap that says "to file" goes to the coordinator, who files the issues of ztk and ztcl. ztk already has the rest of what the shells use: menus, the file and color dialogs, <code>tk_messageBox</code>, drag and drop of files, the clipboard, JPEG and PNG pictures (the MJPEG camera), the tray, <code>ttk::notebook</code>, <code>ttk::treeview</code>, <code>ttk::progressbar</code>, and the HTTP client and TLS of ztcl.</p>
+<h2 id="5-the-first-proof">5. The first proof</h2>
+<p>One program, <code>examples/ztk-view/</code> in this repository: a Zig program that links the core and ztk, shows a model in the 3D view inside a Tk window, and turns it with a drag.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Work</th><th>Estimate</th></tr></thead><tbody><tr><td>1</td><td>A <code>build.zig</code> that builds one program from the zslice core and ztk (both use Zig 0.17). Until ztcl#1281 lands, the program registers its commands itself, as an embedder does (<code>docs/embedding.md</code> of ztk).</td><td>1 h</td></tr><tr><td>2</td><td>Three commands: <code>zslice::model open FILE</code>, <code>zslice::view render W H YAW PITCH</code>, and <code>zslice::view drag DX DY</code>.</td><td>1.5 h</td></tr><tr><td>3</td><td>An orbit camera in the CPU renderer <code>src/render/cpu.zig</code> (today a fixed iso view for the thumbnails of G-code). It draws the mesh into RGBA pixels.</td><td>1.5 h</td></tr><tr><td>4</td><td>The pixels into a Tk photo of 960 x 600 on each drag (the CPU route of ztk#810). A frame of 960 x 600 fits in one atlas page of 1024 x 1024 with no new ztk code.</td><td>1 h</td></tr><tr><td>5</td><td>A Tcl script of about 30 lines: a window, the photo in a label, <code>bind &lt;B1-Motion&gt;</code>, an Open button. A test that loads a model, sends a drag, and checks a snapshot.</td><td>1 h</td></tr></tbody></table></div>
+<p>About 6 hours in all, on one platform. The proof does not need the GPU view, so it does not wait for ztk#810's GPU modes. Its result: a person runs one program, opens an STL file, and turns the model with the mouse.</p>
+<h2 id="6-the-stages-after-the-proof">6. The stages after the proof</h2>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Result that a person can run</th><th>The four shells</th></tr></thead><tbody><tr><td>1. The proof</td><td>The program of section 5</td><td>No change</td></tr><tr><td>2. The view on the GPU</td><td>The slice in the 3D view, on Vulkan (Linux) and Direct3D 12 (Windows), in a Tk window, with orbit, zoom, layers, and replay</td><td>No change</td></tr><tr><td>3. The package</td><td><code>package require zslice</code> in a ztk program; the commands of section 2; the flow of a slice with drafts</td><td>No change</td></tr><tr><td>4. The first app</td><td>Open, slice, the settings panel, export G-code, on Linux and Windows</td><td>The shells get only fixes</td></tr><tr><td>5. Parity on the desktops</td><td>The tools, the printers, the plates, the history, the preferences; the checklist of the shells</td><td>The Tk app replaces the GTK and WinUI shells when it passes the same checklist</td></tr><tr><td>6. macOS and the web</td><td>The Tk app on macOS (the frame backend with ztk's Metal) and in a browser (the core in the ztk wasm build)</td><td>The SwiftUI and the web shells go away after parity</td></tr><tr><td>7. iOS and Android</td><td><code>ztk bundle</code> of the same app</td><td>Planned shells do not need to be written</td></tr></tbody></table></div>
+<p>A shell goes away only when the Tk app passes its checklist on that platform. Until then, a fix of the core keeps the C API, so each shell keeps working.</p>
+<h2 id="7-the-risks">7. The risks</h2>
+<ul><li><strong>The speed of the view.</strong> The CPU route copies each frame through the CPU. At 960 x 600 that is 2.3 MB for each frame: fine for a drag, slow for a replay at 60 frames a second on a large window. The GPU modes of ztk#810 remove the copy. Measure the CPU route in the proof; plan stage 2 from the numbers.</li><li><strong>The cards over the view.</strong> The shells draw the cards over the 3D view. In the app-texture mode, ztk composites the texture of the app with its own widgets. Transparency over the view needs the shared-device mode, or ztk composition of the texture under its widgets. The design of ztk#810 decides this.</li><li><strong>The size of the program.</strong> The core links the printer library and the bed models (about 19,000 lines of profiles and the bed meshes). ztk adds its renderers and its fonts. Measure the size of the proof program against the GTK app.</li><li><strong>The platforms.</strong> ztk covers Linux (Wayland and X11), Windows, macOS, iOS, Android, and the web. The camera needs a video decoder on each (a gap above). The printer search needs multicast, which a browser cannot do; the web app already asks for an address there.</li><li><strong>Two event loops.</strong> The core posts events from the slice thread. ztcl has threads, and its event loop gets posts from another thread; the package must use it, and no Tcl value may cross threads.</li><li><strong>The look.</strong> Each shell now follows its platform. One Tk UI looks the same on each platform. The owner decides how much of each platform's look the Tk app needs; ztk themes cover light and dark.</li><li><strong>The license.</strong> zslice is AGPL-3.0-or-later. ztk and ztcl are BSD-2-Clause. A program that links them is AGPL as a whole, and the BSD license permits that. The package <code>zslice</code> is AGPL code and stays in this repository.</li></ul><nav class="pager"><a class="prev" href="../../internals/zig-0.17/"><span>Previous</span><b>Zig 0.17</b></a><a class="next" href="../../app/"><span>Next</span><b>App</b></a></nav>
+</main>
+</div>
+<footer>zslice is free software (AGPL-3.0-or-later). <a href="../../privacy/">Privacy</a>: no analytics, no cookies, nothing from other sites. <a href="https://github.com/beetlebugorg/zslice/blob/main/docs/build.py">docs/build.py</a> writes this site from <a href="https://github.com/beetlebugorg/zslice/blob/main/docs/internals/ztk.md">docs/internals/ztk.md</a>.</footer>
+</body>
+</html>
