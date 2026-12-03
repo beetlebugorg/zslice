@@ -92,6 +92,7 @@ SOURCES = [
     ("docs/internals/model-import.md", "internals/model-import/", "Internals", "Import from a model page"),
     ("docs/internals/release.md", "internals/release/", "Internals", "CI and releases"),
     ("docs/internals/zig-0.17.md", "internals/zig-0.17/", "Internals", "Zig 0.17"),
+    ("docs/internals/ztk.md", "internals/ztk/", "Internals", "Assessment: zslice on ztk"),
     ("docs/app/README.md", "app/", "Project", "App"),
     ("ROADMAP.md", "roadmap/", "Project", "Roadmap"),
     ("PRIVACY.md", "privacy/", "Project", "Privacy"),
