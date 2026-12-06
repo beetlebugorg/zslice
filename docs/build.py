@@ -663,8 +663,8 @@ td code { overflow-wrap: anywhere; }
 .rx-src, .rx-sum, .rx-files { grid-column: 2; font-size: 14px; }
 .rx-src { color: var(--text-2); }
 .rx-files a { margin-right: 6px; }
-details { margin: 6px 0; } details summary { font: 700 14px var(--mono); cursor: pointer; }
-details summary small { color: var(--text-2); }
+main details { margin: 6px 0; } main details summary { font: 700 14px var(--mono); cursor: pointer; }
+main details summary small { color: var(--text-2); }
 
 /* The task lists of the roadmap */
 ul.tasks { list-style: none; padding-left: 4px; }
