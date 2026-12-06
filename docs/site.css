@@ -66,9 +66,9 @@ ul.tasks li { display: grid; grid-template-columns: 26px 1fr; }
 .box.none { visibility: hidden; }
 ul.tasks li > div > p:first-child { margin-top: 0; }
 
-/* The top bar: the header comes from the kit (kit/bb.css). */
+/* The header comes from the kit (kit/bb.css). The Contents button opens the sidebar on a narrow screen. */
 #menu { display: none; }
-.menu-btn { display: none; margin-left: 10px; font: 600 13px var(--head); border: 1px solid var(--line-strong); padding: 4px 10px; cursor: pointer; }
+.menu-btn { display: none; font: 600 13px var(--head); border: 1px solid var(--line-strong); padding: 4px 10px; cursor: pointer; }
 
 /* The sidebar and the page */
 .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 36px; max-width: 1220px; margin: 0 auto; padding: 0 16px; }
@@ -160,16 +160,12 @@ main > ol > li::before { content: counter(step); position: absolute; left: 0; to
 .tile > div > strong:first-child { display: block; font-family: var(--mono); font-size: 16px; margin-bottom: 4px; }
 
 h3 { font-family: var(--head); }
-.bb-switch summary { font-family: var(--head); }
-@media (max-width: 640px) { .bb-switch summary span:not(.bb-caret), .bb-sep { display: none; } }
 
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
   .side { position: static; max-height: none; padding: 8px 0 0; display: none; border-bottom: 1px solid var(--line-strong); }
   #menu:checked ~ .layout .side { display: block; }
-  .menu-btn { display: inline-block; }
-  .bb-logo { font-size: 18px; gap: 8px; }
-  .menu-btn { margin-left: 0; padding: 4px 7px; font-size: 12px; }
+  .menu-btn { display: inline-block; justify-self: start; margin-top: 14px; }
   .onpage ol { columns: 1; }
   .hero { aspect-ratio: 4 / 3; }
   .pager { grid-template-columns: 1fr; }
